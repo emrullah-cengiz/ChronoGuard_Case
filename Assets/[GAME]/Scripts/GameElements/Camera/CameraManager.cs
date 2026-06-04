@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
-using Cinemachine;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class CameraManager : SerializedMonoBehaviour
 {
-    [SerializeField] private CinemachineVirtualCamera _vcam;
+    [SerializeField] private CinemachineCamera _vcam;
     [OdinSerialize] [NonSerialized] private Dictionary<NoiseType, CamNoiseSetting> _camNoiseSettings;
 
     private CinemachineBasicMultiChannelPerlin _vcNoise;
@@ -20,7 +20,7 @@ public class CameraManager : SerializedMonoBehaviour
 
     private void Awake()
     {
-        _vcNoise = _vcam.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+        _vcNoise = _vcam.GetComponent<CinemachineBasicMultiChannelPerlin>();
     }
 
     private void OnWeaponFire()
@@ -37,13 +37,13 @@ public class CameraManager : SerializedMonoBehaviour
     {
         var setting = _camNoiseSettings[noiseType];
 
-        _vcNoise.m_AmplitudeGain = setting.Amplitude;
-        _vcNoise.m_FrequencyGain = setting.Frequency;
+        _vcNoise.AmplitudeGain = setting.Amplitude;
+        _vcNoise.FrequencyGain = setting.Frequency;
         
         await UniTask.WaitForSeconds(setting.Duration);
         
-        _vcNoise.m_AmplitudeGain = 0;
-        _vcNoise.m_FrequencyGain = 0;
+        _vcNoise.AmplitudeGain = 0;
+        _vcNoise.FrequencyGain = 0;
     } 
 
     public class CamNoiseSetting

@@ -38,12 +38,12 @@ namespace PolygonArsenal
 
             float rad = _sphereCollider ? _sphereCollider.radius : colliderRadius;
 
-            Vector3 dir = _rigidbody.velocity;
+            Vector3 dir = _rigidbody.linearVelocity;
             if (_rigidbody.useGravity)
                 dir += Physics.gravity * Time.deltaTime;
             dir = dir.normalized;
 
-            float dist = _rigidbody.velocity.magnitude * Time.deltaTime;
+            float dist = _rigidbody.linearVelocity.magnitude * Time.deltaTime;
 
             if (Physics.SphereCast(transform.position, rad, dir, out hit, dist))
             {
